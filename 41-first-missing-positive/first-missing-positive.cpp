@@ -14,12 +14,14 @@ public:
             if(nums[i]<=0 || nums[i]>n) nums[i]=1;
         }
         for(int i=0;i<nums.size();i++){
-            int idx = abs(nums[i])-1;
-            if(nums[idx]>0) nums[idx]=-nums[idx];
+            int idx = abs(nums[i]);
+            if(idx==n)nums[0] = -abs(nums[0]);
+            else nums[idx]=-abs(nums[idx]);
         }
-        for(int i=0;i<nums.size();i++){
-            if(nums[i]>0) return i+1;
+        for(int i=1;i<nums.size();i++){
+            if(nums[i]>0) return i;
         }
+        if(nums[0]>0) return n;
         return n+1;
     }
 };

@@ -21,26 +21,25 @@ public:
 
 class Solution {
 public:
-    void dfs(Node* node, Node* clone){
-        for(auto neigh: node->neighbors){
-            if(!noderegister[neigh->val]){
+    vector<Node*> nodeRegister;
+    void dfs(Node* node,Node* clone){
+        for(auto neigh:node->neighbors){
+            if(!nodeRegister[neigh->val]){
                 Node* newnode = new Node(neigh->val);
-                noderegister[newnode->val]= newnode;
+                nodeRegister[newnode->val]=newnode;
                 clone->neighbors.push_back(newnode);
                 dfs(neigh,newnode);
-
             }
             else{
-                clone->neighbors.push_back(noderegister[neigh->val]);
+                clone->neighbors.push_back(nodeRegister[neigh->val]);
             }
         }
     }
-    vector<Node*> noderegister;
     Node* cloneGraph(Node* node) {
-        if(node==NULL) return node;
-        noderegister.resize(125,NULL);
+        if(node==NULL) return NULL;
+        nodeRegister.resize(125,NULL);
         Node* clone = new Node(node->val);
-        noderegister[clone->val] = clone;
+        nodeRegister[node->val] = clone;
         dfs(node,clone);
         return clone;
     }

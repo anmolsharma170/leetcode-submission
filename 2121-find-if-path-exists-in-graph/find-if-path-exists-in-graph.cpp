@@ -1,27 +1,30 @@
 class Solution {
 public:
-    void add_edges(int src,int des,vector<list<int>> &graph){
-        graph[src].push_back(des);
-        graph[des].push_back(src);
-    }
-    bool dfs(int source, int destination,vector<list<int>> &graph,unordered_set<int> &visited){
+    
+    bool dfs(vector<list<int>>& graph, int source, int destination,unordered_set<int>& visited){
         if(source==destination) return true;
-        visited.insert(source);
+        
         for(auto neigh:graph[source]){
-            if(!visited.count(neigh)){
+            if(not visited.count(neigh)){
                 visited.insert(neigh);
-                bool res = dfs(neigh,destination,graph,visited);
+                bool res = dfs(graph,neigh,destination,visited);
                 if(res) return true;
             }
         }
         return false;
     }
     bool validPath(int n, vector<vector<int>>& edges, int source, int destination) {
+        if(source==destination) return true;
         vector<list<int>> graph(n);
-        for(auto edge:edges){
-            add_edges(edge[0],edge[1], graph);
+        for(int i=0;i<edges.size();i++){
+            int u = edges[i][0];
+            int v = edges[i][1];
+            graph[u].push_back(v);
+            graph[v].push_back(u);
         }
         unordered_set<int> visited;
-        return dfs(source,destination,graph,visited);
+        visited.insert(source);
+        bool ans = dfs(graph,source,destination,visited);
+        return ans;
     }
 };

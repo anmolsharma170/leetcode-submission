@@ -2,14 +2,14 @@ class Solution {
 public:
     int rows,cols;
     vector<vector<int>> h;
-    vector<vector<int>> dir={{0,1},{0,-1},{-1,0},{1,0}};
+    vector<vector<int>> dir = {{0,1},{0,-1},{1,0},{-1,0}};
     vector<vector<bool>> bfs(queue<pair<int,int>> &q){
         vector<vector<bool>> visited(rows,vector<bool>(cols,false));
         while(!q.empty()){
             auto cell = q.front();
             q.pop();
             int i = cell.first;
-            int j= cell.second;
+            int j = cell.second;
             visited[i][j]=true;
             for(int d=0;d<4;d++){
                 int newrow = i+dir[d][0];
@@ -38,8 +38,8 @@ public:
         for(int j=0;j<cols-1;j++){
             atlanticbfs.push({rows-1,j});
         }
-        vector<vector<bool>> pacific=bfs(pacificbfs);
-        vector<vector<bool>> atlantic=bfs(atlanticbfs);
+        vector<vector<bool>> pacific  = bfs(pacificbfs);
+        vector<vector<bool>> atlantic  =  bfs(atlanticbfs);
         vector<vector<int>> result;
         for(int i=0;i<rows;i++){
             for(int j=0;j<cols;j++){
